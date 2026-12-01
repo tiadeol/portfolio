@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanika Deolikar | Robotics and Control</title>
+<meta name="description" content="Portfolio of Sanika Deolikar, final-year Instrumentation and Control Engineering student at COEP Technological University, working on robust control for humanoid robots.">
+<style>
+  :root {
+    --ink: #1b2430;
+    --muted: #5b6676;
+    --navy: #1f3a5f;
+    --accent: #b5562b;
+    --paper: #faf8f4;
+    --card: #ffffff;
+    --line: #e4dfd5;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  a { color: var(--navy); }
+  a:hover { color: var(--accent); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 5;
+    background: rgba(250, 248, 244, 0.94);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(6px);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; padding-bottom: 14px; }
+  nav .name { font-family: Georgia, "Times New Roman", serif; font-weight: 700; color: var(--navy); text-decoration: none; }
+  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+  nav ul a { text-decoration: none; font-size: 15px; color: var(--muted); }
+  nav ul a:hover { color: var(--accent); }
+
+  header.hero { padding: 84px 0 56px; }
+  .eyebrow { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 14px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(36px, 6vw, 54px); line-height: 1.12; color: var(--navy); margin: 0 0 18px; }
+  .lede { font-size: 20px; color: var(--ink); max-width: 640px; margin: 0 0 26px; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 10px 18px; border: 1.5px solid var(--navy); border-radius: 4px; text-decoration: none; font-size: 15px; font-weight: 600; color: var(--navy); }
+  .btn.primary { background: var(--navy); color: #fff; }
+  .btn:hover { border-color: var(--accent); color: var(--accent); }
+  .btn.primary:hover { background: var(--accent); color: #fff; }
+
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-size: 28px; color: var(--navy); margin: 0 0 22px; }
+  p { margin: 0 0 14px; }
+
+  .item { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 4px; padding: 20px 22px; margin-bottom: 16px; }
+  .item h3 { margin: 0; font-size: 19px; color: var(--ink); }
+  .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; font-size: 14.5px; color: var(--muted); margin: 4px 0 10px; }
+  .topic { font-style: italic; color: var(--muted); margin: 0 0 10px; }
+  .item ul { margin: 0; padding-left: 20px; }
+  .item li { margin-bottom: 4px; }
+  .result { color: var(--accent); font-weight: 600; }
+
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .skills div { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 16px 18px; }
+  .skills h3 { margin: 0 0 6px; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+  .skills p { margin: 0; font-size: 16px; }
+
+  footer { border-top: 1px solid var(--line); padding: 34px 0 54px; color: var(--muted); font-size: 15px; }
+
+  @media (max-width: 640px) {
+    nav ul { gap: 14px; }
+    nav ul a { font-size: 14px; }
+    header.hero { padding: 56px 0 40px; }
+    .lede { font-size: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="name" href="#top">Sanika Deolikar</a>
+    <ul>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#beyond">Beyond the lab</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <p class="eyebrow">Robotics and Control</p>
+    <h1>I work on robots that stay reliable when their surroundings are not.</h1>
+    <p class="lede">I am a final-year Instrumentation and Control Engineering student at COEP Technological University, Pune. My research is on robust control for humanoid walking, and I want to build robotic systems that can take on hazardous work.</p>
+    <div class="links">
+      <a class="btn primary" href="#research">See my research</a>
+      <a class="btn" href="#projects">Projects</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <p>My work so far has been in model-based robust control: designing controllers that hold up under model uncertainty and external disturbances. I started with an observer-based missile autopilot, moved to push recovery on a simulated NAO humanoid, and am now working toward robust walking on the NAO hardware.</p>
+    <p>I am interested in adding sensing, estimation and learning-based methods to that foundation, and in validating them on real systems.</p>
+    <p><strong>Education:</strong> BTech in Instrumentation and Control Engineering, COEP Technological University, Pune (2023 to 2027).</p>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <h2>Research</h2>
+
+    <div class="item">
+      <h3>Robust walking of the NAO humanoid</h3>
+      <div class="meta"><span>Undergraduate Research Project · Defence Research and Development Organisation (DRDO), Pune</span><span>August 2026 to present</span></div>
+      <p class="topic">Sliding Mode Control with an Uncertainty and Disturbance Estimator</p>
+      <ul>
+        <li>Validated the SMC + UDE framework in simulation and showed less chattering than SMC alone</li>
+        <li>Literature survey found no prior use of this combination on the LIPM or its variants</li>
+        <li>Next steps: implementation on the NAO model in Simscape, followed by the NAO hardware</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <h3>Reduced-order models for humanoid push recovery</h3>
+      <div class="meta"><span>Research Intern · DRDO, Pune</span><span>May 2026 to August 2026</span></div>
+      <ul>
+        <li>Compared three reduced-order walking models on a simulated NAO</li>
+        <li>Implemented the flywheel-model controller in Simscape Multibody</li>
+        <li><span class="result">Result:</span> 80% lower recovery time and 32% lower peak center of mass displacement than the LIPM controller</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <h3>Camera-based reading of analog water meters</h3>
+      <div class="meta"><span>Research Intern · Water Research Laboratory, Pune</span><span>May 2025 to July 2025</span></div>
+      <p class="topic">ESP32-CAM</p>
+      <ul>
+        <li>Wrote the ESP32 firmware: scheduled capture, deep sleep, and time synchronization</li>
+        <li>Generated the synthetic training images; the team's model reached 97% validation accuracy</li>
+        <li>Challenge: reading digits through fogged glass, camera flash glare, and half-turned digits</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+
+    <div class="item">
+      <h3>Missile Autopilot Design</h3>
+      <div class="meta"><span>COEP · Team of three</span><span>July 2025 to April 2026</span></div>
+      <ul>
+        <li>Compared the three-loop autopilot architecture with PID and open-loop control</li>
+        <li>Independently re-derived the governing equations of an ESO-based pitch autopilot; the team then reproduced the published results in simulation</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <h3>ECG Design for Rural India</h3>
+      <div class="meta"><span>COEP</span><span>Semester VI</span></div>
+      <ul>
+        <li>Designed the analog front end to account for mains variation and noise</li>
+        <li>Created a working prototype of the analog front end</li>
+        <li>Proposed a user interface in local languages and lead-off detection</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <div class="skills">
+      <div><h3>Control</h3><p>Sliding Mode Control, Uncertainty and Disturbance Estimator, Feedback Linearization</p></div>
+      <div><h3>Modeling and simulation</h3><p>MATLAB, Simulink, Simscape Multibody</p></div>
+      <div><h3>Programming</h3><p>MATLAB, Python, C</p></div>
+      <div><h3>Embedded</h3><p>ESP32, 8051</p></div>
+      <div><h3>Design</h3><p>Adobe Illustrator, Adobe XD, Figma</p></div>
+      <div><h3>Other</h3><p>LaTeX</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="beyond">
+  <div class="wrap">
+    <h2>Beyond the lab</h2>
+
+    <div class="item">
+      <h3>Design Team Head, COEP Entrepreneurship Cell and Pune Start-Up Fest</h3>
+      <div class="meta"><span>Volunteer to team head over three years</span><span>August 2025 to August 2026</span></div>
+      <ul>
+        <li>Led a team of 15 members</li>
+        <li>Redesigned the fest's logo and built a consistent brand identity</li>
+        <li>Conducted two Adobe Illustrator workshops for teammates</li>
+      </ul>
+    </div>
+
+    <div class="item">
+      <h3>Stray animal feeding and rescue</h3>
+      <div class="meta"><span>Pune</span><span>2022 to present</span></div>
+      <ul>
+        <li>Feed about 100 stray dogs every day</li>
+        <li>Get them spayed and vaccinated, and rescue the injured: 15 puppies adopted and 60 animals rescued so far</li>
+        <li>Work with local vets, NGOs, and fellow volunteers</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Sanika Deolikar · Pune, India</p>
+  </div>
+</footer>
+
+</body>
+</html>
