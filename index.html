@@ -4,222 +4,470 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sanika Deolikar | Robotics and Control</title>
-<meta name="description" content="Portfolio of Sanika Deolikar, final-year Instrumentation and Control Engineering student at COEP Technological University, working on robust control for humanoid robots.">
+<meta name="description" content="Sanika Deolikar works on robust control for humanoid robots. Research, projects and design work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --ink: #1b2430;
-    --muted: #5b6676;
-    --navy: #1f3a5f;
-    --accent: #b5562b;
-    --paper: #faf8f4;
-    --card: #ffffff;
-    --line: #e4dfd5;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  }
-  a { color: var(--navy); }
-  a:hover { color: var(--accent); }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+:root{
+  --coral:#F0624D; --coral-deep:#C9432F; --orange:#FF9D5C; --pink:#F8A9B9;
+  --paper:#FFF7F1; --ink:#2B1D1A; --ink-soft:#6A5650; --line:rgba(120,60,40,.14);
+  --glass:rgba(255,255,255,.58); --glass-strong:rgba(255,255,255,.70); --glass-edge:rgba(255,255,255,.85);
+  --shadow:0 10px 40px rgba(201,67,47,.10), 0 2px 8px rgba(80,30,20,.05);
+  --display:"Fraunces", Georgia, serif; --body:"DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r:22px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-padding-top:90px}
+body{margin:0; font-family:var(--body); color:var(--ink); background:var(--paper); line-height:1.65; font-size:17px; -webkit-font-smoothing:antialiased}
+img,video{max-width:100%; height:auto; display:block}
+a{color:var(--coral-deep); text-underline-offset:3px}
+a:hover{color:var(--ink)}
+h1,h2,h3{font-family:var(--display); font-weight:600; line-height:1.12; margin:0; letter-spacing:-.01em}
+p{margin:0 0 1em}
+.wrap{width:min(1120px, 92vw); margin:0 auto}
+.glass{background:var(--glass); -webkit-backdrop-filter:blur(18px) saturate(1.5); backdrop-filter:blur(18px) saturate(1.5); border:1px solid var(--glass-edge); border-radius:var(--r); box-shadow:var(--shadow)}
+.solid{background:var(--glass-strong)}
+.eyebrow{font-size:13px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--coral-deep)}
+.chip{display:inline-block; font-size:13px; font-weight:500; padding:5px 12px; border-radius:999px; background:rgba(240,98,77,.10); color:var(--coral-deep); border:1px solid rgba(240,98,77,.22)}
+section{padding:72px 0}
+.sec-head{margin-bottom:30px; max-width:760px}
+.sec-head h2{font-size:clamp(30px,4.2vw,46px); margin-top:10px}
+.sec-head p{color:var(--ink-soft); margin-top:14px; margin-bottom:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important} html{scroll-behavior:auto}}
 
-  nav {
-    position: sticky; top: 0; z-index: 5;
-    background: rgba(250, 248, 244, 0.94);
-    border-bottom: 1px solid var(--line);
-    backdrop-filter: blur(6px);
-  }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; padding-bottom: 14px; }
-  nav .name { font-family: Georgia, "Times New Roman", serif; font-weight: 700; color: var(--navy); text-decoration: none; }
-  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
-  nav ul a { text-decoration: none; font-size: 15px; color: var(--muted); }
-  nav ul a:hover { color: var(--accent); }
+/* background colour for the glass to pick up */
+.blobs{position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none}
+.blobs i{position:absolute; border-radius:50%; filter:blur(70px); opacity:.55}
+.blobs i:nth-child(1){width:520px; height:520px; background:var(--pink); top:-140px; left:-120px}
+.blobs i:nth-child(2){width:560px; height:560px; background:var(--orange); top:18%; right:-200px; opacity:.42}
+.blobs i:nth-child(3){width:480px; height:480px; background:var(--coral); bottom:-180px; left:22%; opacity:.30}
+.blobs i:nth-child(4){width:380px; height:380px; background:#FFD6A8; top:58%; left:-140px; opacity:.5}
 
-  header.hero { padding: 84px 0 56px; }
-  .eyebrow { font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin: 0 0 14px; }
-  h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(36px, 6vw, 54px); line-height: 1.12; color: var(--navy); margin: 0 0 18px; }
-  .lede { font-size: 20px; color: var(--ink); max-width: 640px; margin: 0 0 26px; }
-  .links { display: flex; flex-wrap: wrap; gap: 12px; }
-  .btn { display: inline-block; padding: 10px 18px; border: 1.5px solid var(--navy); border-radius: 4px; text-decoration: none; font-size: 15px; font-weight: 600; color: var(--navy); }
-  .btn.primary { background: var(--navy); color: #fff; }
-  .btn:hover { border-color: var(--accent); color: var(--accent); }
-  .btn.primary:hover { background: var(--accent); color: #fff; }
-
-  section { padding: 44px 0; border-top: 1px solid var(--line); }
-  h2 { font-family: Georgia, "Times New Roman", serif; font-size: 28px; color: var(--navy); margin: 0 0 22px; }
-  p { margin: 0 0 14px; }
-
-  .item { background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--navy); border-radius: 4px; padding: 20px 22px; margin-bottom: 16px; }
-  .item h3 { margin: 0; font-size: 19px; color: var(--ink); }
-  .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; font-size: 14.5px; color: var(--muted); margin: 4px 0 10px; }
-  .topic { font-style: italic; color: var(--muted); margin: 0 0 10px; }
-  .item ul { margin: 0; padding-left: 20px; }
-  .item li { margin-bottom: 4px; }
-  .result { color: var(--accent); font-weight: 600; }
-
-  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
-  .skills div { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 16px 18px; }
-  .skills h3 { margin: 0 0 6px; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-  .skills p { margin: 0; font-size: 16px; }
-
-  footer { border-top: 1px solid var(--line); padding: 34px 0 54px; color: var(--muted); font-size: 15px; }
-
-  @media (max-width: 640px) {
-    nav ul { gap: 14px; }
-    nav ul a { font-size: 14px; }
-    header.hero { padding: 56px 0 40px; }
-    .lede { font-size: 18px; }
-  }
+/* nav */
+.nav{position:sticky; top:14px; z-index:20; margin:14px auto 0; width:min(1120px,92vw); padding:10px 12px 10px 22px; display:flex; align-items:center; justify-content:space-between; gap:16px; border-radius:999px}
+.nav .name{font-family:var(--display); font-weight:600; font-size:19px; color:var(--ink); text-decoration:none; white-space:nowrap}
+.nav ul{list-style:none; display:flex; gap:4px; margin:0; padding:0; flex-wrap:wrap; justify-content:flex-end}
+.nav li a{display:block; padding:7px 13px; border-radius:999px; text-decoration:none; color:var(--ink-soft); font-size:15px; font-weight:500}
+.nav li a:hover{background:rgba(240,98,77,.12); color:var(--coral-deep)}
+@media (max-width:820px){.nav{border-radius:24px; flex-direction:column; align-items:flex-start; padding:12px 16px} .nav ul{justify-content:flex-start} .nav li a{padding:5px 10px; font-size:14px}}
 </style>
 </head>
 <body>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
-<nav>
-  <div class="wrap">
-    <a class="name" href="#top">Sanika Deolikar</a>
-    <ul>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#beyond">Beyond the lab</a></li>
-    </ul>
-  </div>
+<nav class="nav glass" aria-label="Sections">
+  <a class="name" href="#top">Sanika Deolikar</a>
+  <ul>
+    <li><a href="#case-study">Case study</a></li>
+    <li><a href="#current">Current work</a></li>
+    <li><a href="#earlier">Earlier work</a></li>
+    <li><a href="#design">Design</a></li>
+    <li><a href="#beyond">Beyond the lab</a></li>
+  </ul>
 </nav>
 
-<header class="hero" id="top">
-  <div class="wrap">
-    <p class="eyebrow">Robotics and Control</p>
-    <h1>I work on robots that stay reliable when their surroundings are not.</h1>
-    <p class="lede">I am a final-year Instrumentation and Control Engineering student at COEP Technological University, Pune. My research is on robust control for humanoid walking, and I want to build robotic systems that can take on hazardous work.</p>
-    <div class="links">
-      <a class="btn primary" href="#research">See my research</a>
-      <a class="btn" href="#projects">Projects</a>
+<!-- ============ OPENING ============ -->
+<style>
+.hero{padding:70px 0 40px}
+.hero-grid{display:grid; grid-template-columns:1.15fr .85fr; gap:44px; align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,66px); margin:16px 0 22px}
+.hero h1 em{font-style:italic; color:var(--coral-deep)}
+.hero .lede{font-size:19px; color:var(--ink-soft); max-width:560px}
+.btns{display:flex; gap:12px; flex-wrap:wrap; margin-top:26px}
+.btn{display:inline-block; padding:12px 22px; border-radius:999px; font-weight:700; font-size:15px; text-decoration:none}
+.btn.primary{background:var(--coral); color:#fff; box-shadow:0 8px 22px rgba(240,98,77,.35)}
+.btn.primary:hover{background:var(--coral-deep); color:#fff}
+.btn.ghost{background:var(--glass); border:1px solid var(--glass-edge); color:var(--ink)}
+.hero-fig{padding:22px 22px 14px; background:var(--glass-strong)}
+.hero-fig img{width:100%; height:auto}
+.hero-fig figcaption, figcaption{font-size:14px; color:var(--ink-soft); margin-top:8px}
+figure{margin:0}
+@media (max-width:860px){.hero-grid{grid-template-columns:1fr} .hero{padding-top:44px}}
+</style>
+<header class="hero wrap" id="top">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow">Robotics and control</span>
+      <h1>I work on robots that stay reliable when their surroundings are <em>not</em>.</h1>
+      <p class="lede">I am a final-year Instrumentation and Control Engineering student at COEP Technological University, Pune. My research is on robust control for humanoid walking, and I want to build robotic systems that can take on hazardous work.</p>
+      <div class="btns">
+        <a class="btn primary" href="#case-study">Read the case study</a>
+        <a class="btn ghost" href="#design">See my design work</a>
+      </div>
     </div>
+    <figure class="hero-fig glass">
+      <img src="assets/lippfm.svg" alt="Diagram of the linear inverted pendulum with a flywheel: a point mass on a telescopic leg, with a flywheel at the mass that produces a torque." width="798" height="587">
+      <figcaption>The flywheel model of humanoid balance. Drawn in Adobe Illustrator.</figcaption>
+    </figure>
   </div>
 </header>
 
-<section id="about">
-  <div class="wrap">
-    <h2>About</h2>
+<!-- ============ ABOUT ============ -->
+<style>
+.about{padding:30px 0 20px}
+.about-card{padding:34px clamp(22px,4vw,44px)}
+.about-card p{max-width:780px}
+.threads{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:26px}
+.thread{padding:20px 22px; border-radius:18px; background:rgba(255,255,255,.6); border:1px solid var(--glass-edge); text-decoration:none; color:var(--ink); display:block}
+.thread:hover{background:#fff; color:var(--ink)}
+.thread b{display:block; font-family:var(--display); font-size:20px; font-weight:600; margin-bottom:6px}
+.thread span{font-size:15px; color:var(--ink-soft)}
+.thread .n{font-size:13px; font-weight:700; color:var(--coral-deep); letter-spacing:.1em}
+@media (max-width:760px){.threads{grid-template-columns:1fr}}
+</style>
+<section class="about wrap" aria-label="About">
+  <div class="about-card glass solid">
     <p>My work so far has been in model-based robust control: designing controllers that hold up under model uncertainty and external disturbances. I started with an observer-based missile autopilot, moved to push recovery on a simulated NAO humanoid, and am now working toward robust walking on the NAO hardware.</p>
     <p>I am interested in adding sensing, estimation and learning-based methods to that foundation, and in validating them on real systems.</p>
-    <p><strong>Education:</strong> BTech in Instrumentation and Control Engineering, COEP Technological University, Pune (2023 to 2027).</p>
+    <div class="threads">
+      <a class="thread" href="#case-study"><span class="n">01</span><b>Finding the limits</b><span>A push-recovery controller that did nothing, and how I found out why.</span></a>
+      <a class="thread" href="#current"><span class="n">02</span><b>Handling disturbances</b><span>Robust walking for a humanoid, heading to hardware.</span></a>
+      <a class="thread" href="#earlier"><span class="n">03</span><b>Seeing in poor visibility</b><span>Reading water meters through fogged glass and glare.</span></a>
+    </div>
   </div>
 </section>
 
-<section id="research">
-  <div class="wrap">
-    <h2>Research</h2>
-
-    <div class="item">
-      <h3>Robust walking of the NAO humanoid</h3>
-      <div class="meta"><span>Undergraduate Research Project · Defence Research and Development Organisation (DRDO), Pune</span><span>August 2026 to present</span></div>
-      <p class="topic">Sliding Mode Control with an Uncertainty and Disturbance Estimator</p>
-      <ul>
-        <li>Validated the SMC + UDE framework in simulation and showed less chattering than SMC alone</li>
-        <li>Literature survey found no prior use of this combination on the LIPM or its variants</li>
-        <li>Next steps: implementation on the NAO model in Simscape, followed by the NAO hardware</li>
-      </ul>
+<!-- ============ CASE STUDY ============ -->
+<style>
+.meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+.steps{display:grid; gap:18px; counter-reset:step}
+.step{padding:28px clamp(20px,3.4vw,38px); display:grid; grid-template-columns:64px 1fr; gap:8px 22px}
+.step::before{counter-increment:step; content:"0" counter(step); font-family:var(--display); font-size:34px; font-weight:600; color:var(--coral); line-height:1}
+.step h3{font-size:25px; margin-bottom:10px}
+.step > div > p:last-child{margin-bottom:0}
+@media (max-width:640px){.step{grid-template-columns:1fr} }
+.slot{border:2px dashed rgba(201,67,47,.35); border-radius:16px; background:rgba(255,255,255,.45); display:grid; place-items:center; text-align:center; color:var(--ink-soft); font-size:14px; padding:18px; aspect-ratio:16/10}
+.slot b{display:block; color:var(--coral-deep); font-size:15px; margin-bottom:4px}
+.pair{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:16px}
+@media (max-width:560px){.pair{grid-template-columns:1fr}}
+.stats{display:grid; grid-template-columns:1fr 1fr; gap:14px; margin:18px 0 4px}
+.stat{padding:18px 20px; border-radius:16px; background:rgba(240,98,77,.09); border:1px solid rgba(240,98,77,.2)}
+.stat b{font-family:var(--display); font-size:44px; font-weight:600; color:var(--coral-deep); line-height:1; display:block}
+.stat span{font-size:14.5px; color:var(--ink-soft)}
+.models{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:18px}
+.models figure{background:#fff; border-radius:16px; padding:14px 14px 12px; border:1px solid var(--line)}
+.models img{width:100%; height:190px; object-fit:contain}
+@media (max-width:720px){.models{grid-template-columns:1fr} .models img{height:220px}}
+.mypart{margin-top:18px; padding:16px 20px; border-left:4px solid var(--coral); background:rgba(255,255,255,.7); border-radius:0 14px 14px 0; font-size:16px}
+.mypart b{color:var(--coral-deep)}
+</style>
+<section class="wrap" id="case-study">
+  <div class="sec-head">
+    <span class="eyebrow">Case study</span>
+    <h2>When the arms did nothing</h2>
+    <p>Push recovery for a humanoid robot, and the fault I had to find before the controller could work.</p>
+    <div class="meta">
+      <span class="chip">Research Intern</span>
+      <span class="chip">DRDO, Pune</span>
+      <span class="chip">May to August 2026</span>
+      <span class="chip">MATLAB, Simulink, Simscape Multibody</span>
     </div>
+  </div>
 
-    <div class="item">
-      <h3>Reduced-order models for humanoid push recovery</h3>
-      <div class="meta"><span>Research Intern · DRDO, Pune</span><span>May 2026 to August 2026</span></div>
-      <ul>
-        <li>Compared three reduced-order walking models on a simulated NAO</li>
-        <li>Implemented the flywheel-model controller in Simscape Multibody</li>
-        <li><span class="result">Result:</span> 80% lower recovery time and 32% lower peak center of mass displacement than the LIPM controller</li>
-      </ul>
+  <div class="steps">
+    <article class="step glass solid">
+      <div>
+        <h3>The models</h3>
+        <p>We compared three reduced-order models of humanoid balance: the Linear Inverted Pendulum Model (LIPM), its extension with a flywheel, and a three-mass variant, weighing mathematical complexity against performance.</p>
+        <div class="models">
+          <figure><img src="assets/lipm.svg" alt="Linear inverted pendulum model: a single point mass on a massless leg." loading="lazy"><figcaption>Linear inverted pendulum</figcaption></figure>
+          <figure><img src="assets/lippfm.svg" alt="Linear inverted pendulum with a flywheel at the mass." loading="lazy"><figcaption>Pendulum with flywheel</figcaption></figure>
+          <figure><img src="assets/3mlipm.svg" alt="Three-mass linear inverted pendulum model." loading="lazy"><figcaption>Three-mass model</figcaption></figure>
+        </div>
+      </div>
+    </article>
+
+    <article class="step glass solid">
+      <div>
+        <h3>What I expected</h3>
+        <p>I implemented a controller based on the flywheel model on the NAO humanoid simulated in Simscape Multibody. It behaves like the standard LIPM under normal conditions. When the robot is pushed, the controller commands the arms to windmill and generate an opposing torque to preserve balance.</p>
+      </div>
+    </article>
+
+    <article class="step glass solid">
+      <div>
+        <h3>What happened</h3>
+        <p>The simulation model I was given was simplified for LIPM testing, with the arms fixed. I added revolute joints to the arms, but the controller made no difference to push recovery.</p>
+        <!-- TO ADD: failing-run video. Replace the div below with:
+             <video src="assets/nao-fail.mp4" poster="assets/nao-fail.jpg" muted loop playsinline autoplay></video> -->
+        <div class="slot" style="aspect-ratio:16/7; margin-top:14px"><div><b>Simulation video to be added</b>The arms swing, and the recovery is no better.</div></div>
+      </div>
+    </article>
+
+    <!-- TO ADD (optional step): "What I checked", the things you ruled out before finding the cause. -->
+
+    <article class="step glass solid">
+      <div>
+        <h3>What I found</h3>
+        <p>I traced this to the arms, which had negligible mass in the model, too little to generate the required torque.</p>
+      </div>
+    </article>
+
+    <article class="step glass solid">
+      <div>
+        <h3>The fix and the result</h3>
+        <p>After restoring the arm masses to the NAO's specified values, the controller worked. Compared to the LIPM controller:</p>
+        <div class="stats">
+          <div class="stat"><b>80%</b><span>reduction in recovery duration</span></div>
+          <div class="stat"><b>32%</b><span>reduction in peak center of mass displacement</span></div>
+        </div>
+        <!-- TO ADD: side-by-side videos and the three-line plot. -->
+        <div class="pair">
+          <div class="slot"><div><b>Video to be added</b>Before: weightless arms</div></div>
+          <div class="slot"><div><b>Video to be added</b>After: correct arm mass</div></div>
+        </div>
+        <div class="slot" style="aspect-ratio:16/6; margin-top:14px"><div><b>Plot to be added</b>Center of mass displacement after the same push, for all three cases</div></div>
+      </div>
+    </article>
+
+    <article class="step glass solid">
+      <div>
+        <h3>What it still cannot do</h3>
+        <p>These results hold true only for standing. The controller makes no difference in disturbance rejection mid-walk. Improving that, and moving from simulation to hardware, is what my current project is about.</p>
+        <div class="mypart"><b>My part.</b> I implemented the flywheel-model controller on the simulated NAO and found and fixed the arm-mass fault. The comparison of the three models was done as a team.</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ CURRENT WORK ============ -->
+<style>
+.current-card{padding:36px clamp(22px,4vw,46px); display:grid; grid-template-columns:1.2fr .8fr; gap:34px; align-items:start}
+.current-card h3{font-size:28px; margin-bottom:12px}
+.todo{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+.todo li{padding:12px 16px; border-radius:14px; background:rgba(255,255,255,.7); border:1px solid var(--line); font-size:15.5px; display:flex; gap:10px}
+.todo li::before{content:""; flex:none; width:10px; height:10px; border-radius:50%; margin-top:8px; background:var(--line)}
+.todo li.done::before{background:var(--coral)}
+.todo li.now::before{background:var(--orange); box-shadow:0 0 0 4px rgba(255,157,92,.3)}
+@media (max-width:820px){.current-card{grid-template-columns:1fr}}
+</style>
+<section class="wrap" id="current">
+  <div class="sec-head">
+    <span class="eyebrow">Current work</span>
+    <h2>Robust walking of the NAO humanoid</h2>
+    <div class="meta">
+      <span class="chip">Undergraduate research project</span>
+      <span class="chip">DRDO, Pune</span>
+      <span class="chip">August 2026 to present</span>
     </div>
+  </div>
+  <div class="current-card glass solid">
+    <div>
+      <p>My teammate and I are working on robust control for disturbance rejection using the established Sliding Mode Control (SMC) paired with an Uncertainty and Disturbance Estimator (UDE).</p>
+      <p>Our literature survey indicated that this combination has not yet been tested on the LIPM or its variants. We have validated the framework through simulation studies and established its advantage over SMC alone in chattering reduction.</p>
+      <p style="margin-bottom:0"><span class="chip">Manuscript in preparation</span></p>
+      <!-- TO ADD: a simplified block diagram (after Mr. Kolhe agrees), and your "My part" line. -->
+    </div>
+    <ul class="todo" aria-label="Project stages">
+      <li class="done">SMC + UDE framework validated in simulation</li>
+      <li class="now">Implementation on the NAO model in Simscape</li>
+      <li>Implementation on the NAO hardware</li>
+    </ul>
+  </div>
+</section>
 
-    <div class="item">
+<!-- ============ EARLIER WORK ============ -->
+<style>
+.cards{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+.card{padding:26px 26px 24px; display:flex; flex-direction:column}
+.card h3{font-size:23px; margin:10px 0 6px}
+.card .when{font-size:14px; color:var(--ink-soft); margin-bottom:12px}
+.card p{font-size:16px}
+.card .mypart{margin-top:auto; font-size:15px}
+@media (max-width:900px){.cards{grid-template-columns:1fr}}
+</style>
+<section class="wrap" id="earlier">
+  <div class="sec-head">
+    <span class="eyebrow">Earlier work</span>
+    <h2>Where it started</h2>
+  </div>
+  <div class="cards">
+    <article class="card glass solid">
+      <span class="chip" style="align-self:flex-start">97% validation accuracy</span>
       <h3>Camera-based reading of analog water meters</h3>
-      <div class="meta"><span>Research Intern · Water Research Laboratory, Pune</span><span>May 2025 to July 2025</span></div>
-      <p class="topic">ESP32-CAM</p>
-      <ul>
-        <li>Wrote the ESP32 firmware: scheduled capture, deep sleep, and time synchronization</li>
-        <li>Generated the synthetic training images; the team's model reached 97% validation accuracy</li>
-        <li>Challenge: reading digits through fogged glass, camera flash glare, and half-turned digits</li>
-      </ul>
-    </div>
+      <div class="when">Research Intern · Water Research Laboratory, Pune · May to July 2025</div>
+      <p>A teammate and I built a camera-based system to read analog water meters used in homes across the city. The problem was to detect the digits accurately despite fogging, half-stuck digits, and camera glare.</p>
+      <p>Through experiments, I found the board's sleep clock drifting by 15 to 20 minutes over 11.5 hours and corrected for it by incorporating time syncing.</p>
+      <div class="mypart"><b>My part.</b> I wrote the ESP32 firmware and generated the synthetic images used to train the digit recognition model.</div>
+    </article>
+    <article class="card glass solid">
+      <span class="chip" style="align-self:flex-start">Team of three</span>
+      <h3>Missile autopilot design</h3>
+      <div class="when">COEP · July 2025 to April 2026</div>
+      <p>We compared the three-loop autopilot architecture with PID and open-loop control, then reproduced published work on pitch autopilot design based on the Extended State Observer (ESO).</p>
+      <p>It was my first exposure to designing for model uncertainty and external disturbances.</p>
+      <div class="mypart"><b>My part.</b> I re-derived the governing equations of the ESO-based autopilot before we ran the simulation studies.</div>
+    </article>
+    <article class="card glass solid">
+      <span class="chip" style="align-self:flex-start">Working prototype</span>
+      <h3>ECG design for rural India</h3>
+      <div class="when">COEP · Semester VI</div>
+      <p>Designed the analog front end to account for mains variation and noise, and created a working prototype of it.</p>
+      <p>Proposed a user interface in local languages and lead-off detection.</p>
+      <!-- TO ADD: your "My part" line for this project, and a photo if you have one. -->
+    </article>
   </div>
 </section>
 
-<section id="projects">
-  <div class="wrap">
-    <h2>Projects</h2>
+<!-- ============ DESIGN ============ -->
+<style>
+.design-block{padding:clamp(18px,3vw,30px); margin-bottom:18px}
+.design-block h3{font-size:26px; margin-bottom:6px}
+.design-block > p{color:var(--ink-soft); max-width:760px}
+.billboard img{border-radius:16px; width:100%}
+.fest-row{display:grid; grid-template-columns:1.6fr .7fr; gap:18px; margin-top:18px}
+.logos{background:#fff; border-radius:16px; border:1px solid var(--line); padding:22px; display:grid; grid-template-columns:1fr auto 1fr; gap:18px; align-items:center}
+.logos .rule{width:1px; align-self:stretch; background:var(--line)}
+.logos figure{text-align:center}
+.logos img{height:230px; width:100%; object-fit:contain}
+.logos figcaption{font-weight:700; color:var(--ink); letter-spacing:.06em; text-transform:uppercase; font-size:12.5px}
+.mascot{background:#fff; border-radius:16px; border:1px solid var(--line); padding:18px; text-align:center}
+.mascot img{height:250px; width:100%; object-fit:contain}
+@media (max-width:820px){.fest-row{grid-template-columns:1fr} .logos img{height:170px}}
+.phones{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:18px; align-items:start}
+.phone{background:#fff; border-radius:26px; border:1px solid var(--line); padding:10px; box-shadow:0 8px 24px rgba(80,30,20,.08)}
+.phone img{border-radius:18px; width:100%}
+.phone figcaption{text-align:center; padding:8px 4px 4px}
+@media (max-width:700px){.phones{grid-template-columns:1fr; max-width:320px; margin-inline:auto}}
+.more{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:22px 28px}
+.more p{margin:0}
+</style>
+<section class="wrap" id="design">
+  <div class="sec-head">
+    <span class="eyebrow">Design</span>
+    <h2>I draw my own figures, and a few other things</h2>
+    <p>I led the design team of the COEP Entrepreneurship Cell and its annual festival, Pune Start-Up Fest. The technical diagrams on this page are mine too, drawn in Adobe Illustrator.</p>
+  </div>
 
-    <div class="item">
-      <h3>Missile Autopilot Design</h3>
-      <div class="meta"><span>COEP · Team of three</span><span>July 2025 to April 2026</span></div>
-      <ul>
-        <li>Compared the three-loop autopilot architecture with PID and open-loop control</li>
-        <li>Independently re-derived the governing equations of an ESO-based pitch autopilot; the team then reproduced the published results in simulation</li>
-      </ul>
+  <div class="design-block glass solid">
+    <h3>Pune Start-Up Fest 2026</h3>
+    <p>Logo redesign, a mascot, and a billboard concept.</p>
+    <figure class="billboard">
+      <img src="assets/billboard.jpg" alt="Billboard concept: the Pune Start-Up Fest 2026 logo built from blue and black sticky notes on a wall of planning notes, with a figure in a suit looking at it." loading="lazy" width="2000" height="838">
+      <figcaption>Concept for a digital billboard, not produced. Concept and logo build by me. Background, figure and plate from Freepik (now Magnific).</figcaption>
+    </figure>
+    <div class="fest-row">
+      <div>
+        <!-- TO REPLACE: logo-prev.png is a stand-in. Swap in the Fest'25 logo, and put your own line in the caption below. -->
+        <div class="logos">
+          <figure><img src="assets/logo-prev.png" alt="Previous Pune Start-Up Fest logo." loading="lazy"><figcaption>Previous</figcaption></figure>
+          <div class="rule" aria-hidden="true"></div>
+          <figure><img src="assets/logo-2026.png" alt="Redesigned Pune Start-Up Fest 2026 logo, with the tagline Ascent of Pioneers." loading="lazy"><figcaption>Redesign</figcaption></figure>
+        </div>
+        <figcaption>The fest logo, before and after my redesign.</figcaption>
+      </div>
+      <div>
+        <div class="mascot"><img src="assets/mascot.jpg" alt="Fest mascot: a cartoon character with a glowing blue light-bulb head, wearing a suit and raising one finger." loading="lazy"></div>
+        <figcaption>The fest mascot, illustrated in Procreate.</figcaption>
+      </div>
     </div>
+  </div>
 
-    <div class="item">
-      <h3>ECG Design for Rural India</h3>
-      <div class="meta"><span>COEP</span><span>Semester VI</span></div>
-      <ul>
-        <li>Designed the analog front end to account for mains variation and noise</li>
-        <li>Created a working prototype of the analog front end</li>
-        <li>Proposed a user interface in local languages and lead-off detection</li>
-      </ul>
+  <div class="design-block glass solid">
+    <h3>FurryDocs, 2023</h3>
+    <p>An app concept to connect animal lovers and volunteers: report an injured animal, see the cases near you, and follow a rescue as volunteers post updates. Designed in Adobe XD, in the first year of my work with the strays in my neighborhood.</p>
+    <div class="phones">
+      <figure class="phone"><img src="assets/furrydocs-map.png" alt="FurryDocs home screen: a map with colored pins for cases, and buttons to report a case, donate or assist." loading="lazy"><figcaption>Cases near you</figcaption></figure>
+      <figure class="phone"><img src="assets/furrydocs-report.png" alt="FurryDocs report screen: location, address, description and photo upload." loading="lazy"><figcaption>Report a case</figcaption></figure>
+      <figure class="phone"><img src="assets/furrydocs-case.png" alt="FurryDocs case page: a reported dog, the volunteer who took over the case, and a dated update." loading="lazy"><figcaption>Follow a rescue</figcaption></figure>
     </div>
+  </div>
+
+  <div class="more glass">
+    <p>More of my creative work, including stop-motion animation and other app designs, is on my art site.</p>
+    <a class="btn primary" href="https://sanika.art" target="_blank" rel="noopener">Visit sanika.art</a>
   </div>
 </section>
 
-<section id="skills">
-  <div class="wrap">
-    <h2>Skills</h2>
-    <div class="skills">
-      <div><h3>Control</h3><p>Sliding Mode Control, Uncertainty and Disturbance Estimator, Feedback Linearization</p></div>
-      <div><h3>Modeling and simulation</h3><p>MATLAB, Simulink, Simscape Multibody</p></div>
-      <div><h3>Programming</h3><p>MATLAB, Python, C</p></div>
-      <div><h3>Embedded</h3><p>ESP32, 8051</p></div>
-      <div><h3>Design</h3><p>Adobe Illustrator, Adobe XD, Figma</p></div>
-      <div><h3>Other</h3><p>LaTeX</p></div>
-    </div>
+<!-- ============ BEYOND THE LAB ============ -->
+<style>
+.beyond-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+.beyond-card{padding:30px clamp(20px,3vw,34px)}
+.beyond-card h3{font-size:26px; margin-bottom:12px}
+.clips{display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin:18px 0 6px}
+.clips figure video{width:100%; aspect-ratio:9/14; object-fit:cover; border-radius:16px; background:#eadfd8}
+.clips figcaption{font-size:13.5px; line-height:1.35}
+.clips figcaption b{display:block; color:var(--ink); font-size:14.5px}
+.nums{display:flex; gap:22px; flex-wrap:wrap; margin:6px 0 16px}
+.nums div b{font-family:var(--display); font-size:34px; color:var(--coral-deep); line-height:1; display:block}
+.nums div span{font-size:14px; color:var(--ink-soft)}
+.plain{list-style:none; margin:0; padding:0; display:grid; gap:10px}
+.plain li{padding-left:18px; position:relative}
+.plain li::before{content:""; position:absolute; left:0; top:11px; width:7px; height:7px; border-radius:50%; background:var(--coral)}
+@media (max-width:900px){.beyond-grid{grid-template-columns:1fr}}
+</style>
+<section class="wrap" id="beyond">
+  <div class="sec-head">
+    <span class="eyebrow">Beyond the lab</span>
+    <h2>The animals, and a team of fifteen</h2>
   </div>
-</section>
-
-<section id="beyond">
-  <div class="wrap">
-    <h2>Beyond the lab</h2>
-
-    <div class="item">
+  <div class="beyond-grid">
+    <article class="beyond-card glass solid">
+      <h3>Stray animal feeding and rescue</h3>
+      <p>Since 2022, I have fed the stray dogs and cats in my neighborhood every day. My mother and I get them spayed and vaccinated, adopted if we can, and rescue the injured.</p>
+      <div class="nums">
+        <div><b>100</b><span>animals fed daily</span></div>
+        <div><b>60</b><span>rescued</span></div>
+        <div><b>15</b><span>puppies adopted</span></div>
+      </div>
+      <div class="clips">
+        <figure><video src="assets/mika.mp4" poster="assets/mika.jpg" muted loop playsinline preload="none" aria-label="Mika lying on a porch"></video><figcaption><b>Mika</b>A rescue who now lives with us.</figcaption></figure>
+        <figure><video src="assets/ruru.mp4" poster="assets/ruru.jpg" muted loop playsinline preload="none" aria-label="Ruru walking with a bandaged leg"></video><figcaption><b>Ruru</b>One of the rescues.</figcaption></figure>
+        <figure><video src="assets/pups.mp4" poster="assets/pups.jpg" muted loop playsinline preload="none" aria-label="Puppies at a food bowl"></video><figcaption><b>Timmy, Teddy and Trudy</b>I still feed them. They are giants now.</figcaption></figure>
+      </div>
+      <p style="margin:14px 0 0">I also wrote <a href="https://medium.com/@sanikatdeolikar/policy-question-is-mass-confinement-of-community-dogs-more-effective-than-vaccination-based-rabies-c173dc1f5481" target="_blank" rel="noopener">Policy question: Is mass confinement of community dogs more effective than vaccination-based rabies control?</a>, an article on rabies prevention and animal welfare.</p>
+    </article>
+    <article class="beyond-card glass solid">
       <h3>Design Team Head, COEP Entrepreneurship Cell and Pune Start-Up Fest</h3>
-      <div class="meta"><span>Volunteer to team head over three years</span><span>August 2025 to August 2026</span></div>
-      <ul>
-        <li>Led a team of 15 members</li>
+      <p>I joined the graphic design team to understand how an idea is built into a business model. I started as a volunteer and led the team of fifteen in my third year.</p>
+      <ul class="plain">
         <li>Redesigned the fest's logo and built a consistent brand identity</li>
         <li>Conducted two Adobe Illustrator workshops for teammates</li>
+        <li>Made sure sponsors were satisfied with their branding</li>
+        <li>Managed guest hospitality on the days of the fest, which gave me the chance to interact with founders and investors</li>
       </ul>
-    </div>
-
-    <div class="item">
-      <h3>Stray animal feeding and rescue</h3>
-      <div class="meta"><span>Pune</span><span>2022 to present</span></div>
-      <ul>
-        <li>Feed about 100 stray dogs every day</li>
-        <li>Get them spayed and vaccinated, and rescue the injured: 15 puppies adopted and 60 animals rescued so far</li>
-        <li>Work with local vets, NGOs, and fellow volunteers</li>
-        <li>Wrote <a href="https://medium.com/@sanikatdeolikar/policy-question-is-mass-confinement-of-community-dogs-more-effective-than-vaccination-based-rabies-c173dc1f5481" target="_blank" rel="noopener">Policy question: Is mass confinement of community dogs more effective than vaccination-based rabies control?</a>, an article on rabies prevention and animal welfare</li>
-      </ul>
-    </div>
+    </article>
   </div>
 </section>
 
-<footer>
-  <div class="wrap">
-    <p>Sanika Deolikar · Pune, India</p>
+<!-- ============ SKILLS ============ -->
+<style>
+.skills{padding:30px clamp(20px,3vw,36px); display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:20px 30px}
+.skills h3{font-family:var(--body); font-size:13px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--coral-deep); margin-bottom:8px}
+.skills p{margin:0; font-size:16px}
+footer{padding:40px 0 60px; color:var(--ink-soft); font-size:15px; display:flex; justify-content:space-between; gap:14px; flex-wrap:wrap}
+</style>
+<section class="wrap" id="skills" style="padding-top:20px">
+  <div class="sec-head"><span class="eyebrow">Skills</span></div>
+  <div class="skills glass solid">
+    <div><h3>Control</h3><p>Sliding Mode Control, Uncertainty and Disturbance Estimator, Feedback Linearization</p></div>
+    <div><h3>Modeling and simulation</h3><p>MATLAB, Simulink, Simscape Multibody</p></div>
+    <div><h3>Programming</h3><p>MATLAB, Python, C</p></div>
+    <div><h3>Embedded</h3><p>ESP32, 8051</p></div>
+    <div><h3>Design</h3><p>Adobe Illustrator, Adobe XD, Figma, Procreate</p></div>
+    <div><h3>Education</h3><p>BTech, Instrumentation and Control Engineering, COEP Technological University, Pune (2023 to 2027)</p></div>
   </div>
+</section>
+
+<footer class="wrap">
+  <span>Sanika Deolikar · Pune, India</span>
+  <span><a href="https://sanika.art" target="_blank" rel="noopener">sanika.art</a> · <a href="#top">Back to top</a></span>
 </footer>
 
+<script>
+// Play the short clips only while they are on screen, and not at all for people who ask for less motion.
+(function(){
+  var vids=[].slice.call(document.querySelectorAll('video'));
+  if(!vids.length) return;
+  var calm=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(calm){ vids.forEach(function(v){ v.controls=true; }); return; }
+  if(!('IntersectionObserver' in window)){ vids.forEach(function(v){ v.play().catch(function(){}); }); return; }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.play().catch(function(){}); } else { e.target.pause(); } });
+  },{threshold:.35});
+  vids.forEach(function(v){ io.observe(v); });
+})();
+</script>
 </body>
 </html>

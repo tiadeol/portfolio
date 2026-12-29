@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="Layer_4" data-name="Layer 4" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 798.31345 587.256">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: url(#radial-gradient);
+      }
+
+      .cls-2 {
+        fill: url(#radial-gradient-3);
+      }
+
+      .cls-3 {
+        font-family: TimesNewRomanPSMT, 'Times New Roman';
+        font-size: 22.3485px;
+      }
+
+      .cls-4, .cls-5 {
+        stroke: #000;
+      }
+
+      .cls-4, .cls-5, .cls-6 {
+        fill: none;
+        stroke-miterlimit: 10;
+      }
+
+      .cls-4, .cls-6 {
+        stroke-width: 2px;
+      }
+
+      .cls-7 {
+        fill: url(#radial-gradient-2);
+      }
+
+      .cls-5 {
+        stroke-width: 4px;
+      }
+
+      .cls-6 {
+        stroke: #999;
+        stroke-dasharray: 8;
+      }
+    </style>
+    <radialGradient id="radial-gradient" cx="424.94027" cy="338.08072" fx="424.94027" fy="338.08072" r="19.08445" gradientUnits="userSpaceOnUse">
+      <stop offset=".00195" stop-color="#fff"/>
+      <stop offset=".01692" stop-color="#f8f8f8"/>
+      <stop offset=".17979" stop-color="#b7b7b7"/>
+      <stop offset=".34026" stop-color="#7f7f7f"/>
+      <stop offset=".49433" stop-color="#515151"/>
+      <stop offset=".64072" stop-color="#2e2e2e"/>
+      <stop offset=".77757" stop-color="#141414"/>
+      <stop offset=".90117" stop-color="#050505"/>
+      <stop offset="1" stop-color="#000"/>
+    </radialGradient>
+    <radialGradient id="radial-gradient-2" cx="342.18946" cy="311.97633" fx="342.18946" fy="311.97633" r="19.08445" xlink:href="#radial-gradient"/>
+    <radialGradient id="radial-gradient-3" cx="402.84966" cy="147.77661" fx="402.84966" fy="147.77661" r="19.08445" xlink:href="#radial-gradient"/>
+  </defs>
+  <g>
+    <line class="cls-6" x1="281.52926" y1="115.43798" x2="455.32004" y2="209.28993"/>
+    <line class="cls-6" x1="559.47943" y1="115.43798" x2="281.52926" y2="115.43798"/>
+    <line class="cls-6" x1="455.32004" y1="208.05085" x2="558.10427" y2="115.43798"/>
+    <line class="cls-6" x1="179.76631" y1="208.05085" x2="282.55054" y2="115.43798"/>
+    <line class="cls-6" x1="457.71647" y1="208.05085" x2="179.76631" y2="208.05085"/>
+    <line class="cls-6" x1="281.01863" y1="396.85094" x2="454.8094" y2="490.70289"/>
+    <line class="cls-6" x1="454.8094" y1="489.46381" x2="557.59363" y2="396.85094"/>
+    <line class="cls-6" x1="457.20583" y1="489.46381" x2="179.25567" y2="489.46381"/>
+    <line class="cls-6" x1="454.8094" y1="489.46381" x2="454.8094" y2="208.05085"/>
+    <line class="cls-6" x1="557.59363" y1="396.85094" x2="557.59363" y2="115.43798"/>
+    <line class="cls-6" x1="179.25567" y1="489.46381" x2="179.25567" y2="208.05085"/>
+  </g>
+  <line class="cls-4" x1="281.52926" y1="23.25846" x2="281.52926" y2="396.85094"/>
+  <line class="cls-4" x1="681.8588" y1="396.85094" x2="281.52926" y2="396.85094"/>
+  <line class="cls-4" x1="85.2845" y1="573.66992" x2="281.52926" y2="396.85094"/>
+  <line class="cls-5" x1="281.52926" y1="396.85094" x2="402.84966" y2="227.10171"/>
+  <line class="cls-5" x1="455.32004" y1="490.70289" x2="402.84966" y2="227.10171"/>
+  <line class="cls-5" x1="402.84966" y1="69.69058" x2="402.84966" y2="227.10171"/>
+  <circle class="cls-1" cx="424.94027" cy="338.08072" r="19.08445"/>
+  <circle class="cls-7" cx="342.18946" cy="311.97633" r="19.08445"/>
+  <circle class="cls-2" cx="402.84966" cy="147.77661" r="19.08445"/>
+  <polygon points="281.47124 12.15041 285.23673 22.37854 289.65264 34.36652 285.22419 29.9434 281.44803 26.1547 277.65933 29.93086 273.40589 34.33959 277.67187 22.366 281.47124 12.15041"/>
+  <polygon points="692.96686 396.79292 682.73873 400.55841 670.75075 404.97431 675.17387 400.54587 678.96257 396.76971 675.18641 392.98101 670.77768 388.72756 682.75127 392.99355 692.96686 396.79292"/>
+  <polygon points="76.35838 582.82184 80.92815 572.92686 86.28242 561.32756 86.28618 567.58656 86.27732 572.93572 91.62648 572.94459 97.75157 572.83479 86.26845 578.28489 76.35838 582.82184"/>
+  <text class="cls-3" transform="translate(106.87059 575.61621)"><tspan x="0" y="0">x</tspan></text>
+  <text class="cls-3" transform="translate(652.10399 418.00488)"><tspan x="0" y="0">y</tspan></text>
+  <text class="cls-3" transform="translate(291.05614 55.96875)"><tspan x="0" y="0">z</tspan></text>
+  <text class="cls-3" transform="translate(310.80126 283.96484)"><tspan x="0" y="0">m</tspan></text>
+  <text class="cls-3" transform="translate(328.18456 291.40674) scale(.583)"><tspan x="0" y="0">1</tspan></text>
+  <text class="cls-3" transform="translate(400.30614 376.41309)"><tspan x="0" y="0">m</tspan></text>
+  <text class="cls-3" transform="translate(417.68993 383.85449) scale(.583)"><tspan x="0" y="0">3</tspan></text>
+  <text class="cls-3" transform="translate(429.08446 153.85254)"><tspan x="0" y="0">m</tspan></text>
+  <text class="cls-3" transform="translate(446.46825 161.29443) scale(.583)"><tspan x="0" y="0">2</tspan></text>
+</svg>
