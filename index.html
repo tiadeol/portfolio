@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sanika Deolikar | Robotics and Control</title>
-<meta name="description" content="Sanika Deolikar works on robust control for humanoid robots. Experience, projects and design work.">
+<meta name="description" content="Sanika Deolikar: control engineer, robotics enthusiast, illustrator, designer and animator. Projects, experience and design work.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;700;800&family=Roboto:wght@400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,79 +16,179 @@
 <nav class="nav glass" aria-label="Sections">
   <a class="name" href="#top">Sanika Deolikar</a>
   <ul>
-    <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#design">Design</a></li>
     <li><a href="#beyond">Beyond the lab</a></li>
+    <li data-cv hidden><a href="assets/Sanika_Deolikar_CV.pdf" target="_blank" rel="noopener">CV</a></li>
   </ul>
 </nav>
 
 <!-- ============ OPENING ============ -->
 <style>
-.hero{padding:76px 0 44px}
-.hero-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:48px; align-items:center}
-.hero h1{font-size:clamp(44px,6.4vw,78px); margin:14px 0 14px}
-.hero .role{font-size:19px; font-weight:500; margin-bottom:14px}
-.hero .lede{color:var(--ink-soft); max-width:540px}
-.btns{display:flex; gap:10px; flex-wrap:wrap; margin-top:24px}
-.glance{padding:6px 24px}
-.glance div{padding:18px 0; border-bottom:1px solid var(--line); display:grid; grid-template-columns:86px 1fr; gap:14px; align-items:baseline}
-.glance div:last-child{border-bottom:0}
-.glance p{margin:0; font-size:16px}
-.glance b{font-family:var(--display); font-size:22px; color:var(--coral-deep)}
-@media (max-width:860px){.hero-grid{grid-template-columns:1fr; gap:30px} .hero{padding-top:44px}}
+.hero{padding:96px 0 54px}
+.hero h1{font-size:clamp(46px,8vw,96px); font-weight:800; margin:14px 0 18px; letter-spacing:-.025em}
+.hero .who{font-size:clamp(19px,2.2vw,24px); max-width:760px; margin-bottom:10px}
+.hero .role{font-family:var(--mono); font-size:13.5px; color:var(--ink-soft); margin-bottom:28px}
+@media (max-width:860px){.hero{padding-top:50px}}
 </style>
 <header class="hero wrap" id="top">
-  <div class="hero-grid">
-    <div>
-      <span class="label">Robotics and control</span>
-      <h1>Sanika Deolikar</h1>
-      <p class="role">Final-year Instrumentation and Control Engineering student, COEP Technological University, Pune.</p>
-      <p class="lede">I work on robust control for humanoid robots: push recovery in simulation, and now robust walking on the NAO hardware. I want to add sensing, estimation and learning-based methods to that foundation, and to validate them on real systems.</p>
-      <div class="btns">
-        <a class="btn primary" href="#projects">View projects</a>
-        <a class="btn ghost" href="#experience">Experience</a>
+  <span class="label">Robotics and control</span>
+  <h1>Sanika Deolikar</h1>
+  <p class="who">I'm a control engineer, robotics enthusiast, illustrator, designer, and animator.</p>
+  <p class="role">Final-year Instrumentation and Control Engineering student, COEP Technological University, Pune</p>
+  <div class="btns">
+    <a class="btn primary" href="#projects">View projects</a>
+    <a class="btn ghost" data-cv hidden href="assets/Sanika_Deolikar_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+  </div>
+  <!-- YOUR ANIMATION GOES HERE (the robot, or the name). Send me the file and I will place it. -->
+</header>
+
+<!-- ============ PROJECTS ============ -->
+<style>
+.ptabs{display:flex; flex-wrap:wrap; border:1px solid var(--line); border-bottom:0; background:rgba(255,255,255,.03); border-radius:var(--r) var(--r) 0 0; overflow:hidden}
+.ptabs button{flex:1 1 auto; font-family:var(--mono); font-size:12.5px; letter-spacing:.03em; padding:12px 14px; background:none; border:0; border-right:1px solid var(--line); border-bottom:2px solid transparent; color:var(--ink-soft); cursor:pointer; text-align:left}
+.ptabs button:last-child{border-right:0}
+.ptabs button:hover{color:var(--ink)}
+.ptabs button[aria-pressed="true"]{color:var(--coral-soft); border-bottom-color:var(--coral); background:rgba(255,255,255,.06)}
+.ptabs button span{display:block; font-size:11px; opacity:.7}
+.pbox{border-radius:0 0 var(--r) var(--r)}
+.slider{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none}
+.slider::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%; min-width:0; scroll-snap-align:start; padding:clamp(22px,3.6vw,44px); display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:36px; align-items:center}
+.slide.wide{grid-template-columns:minmax(0,1fr); gap:26px}
+.slide .inkplate{overflow-x:auto}
+.slide h3{font-size:clamp(25px,3.1vw,36px); margin:10px 0 12px}
+.slide p{color:var(--ink-soft)}
+.slide.wide p{max-width:760px}
+.slide .tags{margin:14px 0 0}
+.slide .btn{margin-top:20px}
+.duo{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.trio{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+.trio img,.trio video{width:100%; aspect-ratio:3/4; object-fit:cover}
+.duo video{width:100%}
+.pnav{display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-top:1px solid var(--line)}
+.pnav .count{font-family:var(--mono); font-size:13px; color:var(--ink-soft)}
+.pnav .arrows{display:flex; gap:8px}
+.pnav button{width:44px; height:40px; border:1px solid var(--line); background:rgba(255,255,255,.05); border-radius:var(--r); font-family:var(--mono); font-size:16px; color:var(--ink); cursor:pointer}
+.pnav button:hover:not(:disabled){background:var(--coral); color:#190B07; border-color:var(--coral)}
+.pnav button:disabled{opacity:.3; cursor:default}
+@media (max-width:820px){.slide{grid-template-columns:minmax(0,1fr); gap:22px} .slide .inkplate img{min-width:680px} .ptabs button{flex:1 1 45%; border-bottom:1px solid var(--line)}}
+</style>
+<section class="wrap" id="projects">
+  <div class="sec-head"><span class="label">01</span><h2>Projects</h2></div>
+  <div class="ptabs" id="ptabs" aria-label="Choose a project">
+    <button type="button" aria-pressed="true"><span>01</span>Humanoid push recovery</button>
+    <button type="button" aria-pressed="false"><span>02</span>Robust walking</button>
+    <button type="button" aria-pressed="false"><span>03</span>Water meter reader</button>
+    <button type="button" aria-pressed="false"><span>04</span>ECG for rural India</button>
+  </div>
+  <div class="glass solid pbox">
+    <div class="slider" id="slider" tabindex="0" aria-label="Projects. Use the left and right arrow keys to move between them.">
+
+      <article class="slide">
+        <div>
+          <span class="label">Research · DRDO · 2026</span>
+          <h3>Humanoid push recovery</h3>
+          <p>Implemented a push-recovery controller based on the Linear Inverted Pendulum Plus Flywheel Model. Peak displacement reduced by 32% and recovery duration by 80% compared with a Linear Inverted Pendulum controller.</p>
+          <div class="tags"><span class="tag">MATLAB</span><span class="tag">Simulink</span><span class="tag">Simscape Multibody</span></div>
+          <a class="btn primary" href="case-study.html">View project</a>
+        </div>
+        <div class="duo">
+          <figure><video class="media" src="assets/nao-lipm-99.mp4" poster="assets/nao-lipm-99.jpg" muted loop playsinline preload="metadata" aria-label="Simulated NAO robot under the LIPM controller"></video><figcaption>LIPM controller</figcaption></figure>
+          <figure><video class="media" src="assets/nao-lippfm-99.mp4" poster="assets/nao-lippfm-99.jpg" muted loop playsinline preload="metadata" aria-label="Simulated NAO robot under the flywheel controller, swinging its arm"></video><figcaption>LIPPFM controller</figcaption></figure>
+        </div>
+      </article>
+
+      <article class="slide wide">
+        <div>
+          <span class="label">Research · DRDO · Ongoing</span>
+          <h3>Robust walking of the NAO humanoid</h3>
+          <p>Robust balance and walking control of NAO humanoid by using Sliding Mode Control (SMC) and Uncertainty and Disturbance Estimator (UDE). Working on hardware validation.</p>
+          <div class="tags"><span class="tag">SMC</span><span class="tag">UDE</span><span class="tag">NAO</span><span class="tag">Manuscript in preparation</span></div>
+        </div>
+        <figure>
+          <div class="inkplate"><img class="ink zoom" src="assets/block-diagram.png" alt="Block diagram: a CoM planner feeds a reference model; SMC and UDE outputs are summed into a ZMP controller, followed by an integrator, inverse kinematics, joint servo control and the robot, with feedback of CoM state, ZMP and joint angles." data-caption="Control architecture with SMC and UDE" loading="lazy" width="2200" height="394"></div>
+          <figcaption>Control architecture with SMC and UDE. Select to enlarge.</figcaption>
+        </figure>
+      </article>
+
+      <article class="slide">
+        <div>
+          <span class="label">Internship · 2025</span>
+          <h3>Camera-based reading of analog water meters</h3>
+          <p>Built a camera-based system to read analog water meters used in homes across the city, despite fogging, half-stuck digits and camera glare. Wrote the ESP32 firmware and generated the synthetic images used to train the digit recognition model, which reached 97% validation accuracy.</p>
+          <div class="tags"><span class="tag">ESP32-CAM</span><span class="tag">Python</span><span class="tag">C</span></div>
+        </div>
+        <figure>
+          <div class="trio">
+            <img class="media zoom" src="assets/water-meter.jpg" alt="A white enclosure mounted on top of a blue analog water meter, held in one hand." data-caption="The enclosure mounted on a water meter" loading="lazy">
+            <img class="media zoom" src="assets/water-open.jpg" alt="The enclosure with its lid open, showing the ESP32-CAM board inside." data-caption="Lid open, with the ESP32-CAM inside" loading="lazy">
+            <img class="media zoom" src="assets/water-inside.jpg" alt="Top view into the enclosure: the ESP32-CAM board held between two supports." data-caption="The ESP32-CAM board in its mount" loading="lazy">
+          </div>
+          <figcaption>The prototype, built at the Water Research Laboratory. Select a photo to enlarge.</figcaption>
+        </figure>
+      </article>
+
+      <article class="slide">
+        <div>
+          <span class="label">Course project · Semester VI</span>
+          <h3>ECG design for rural India</h3>
+          <p>Identified the problems associated with ECG in rural areas: mains fluctuation, unreliable power, inexperience with machinery. Designed the analog front end to account for mains variation and noise, and created a working prototype for a 3-lead ECG on breadboard and zero PCB. Proposed a user interface in local languages and simple UI.</p>
+          <div class="tags"><span class="tag">Analog design</span><span class="tag">Prototype</span></div>
+        </div>
+        <figure>
+          <div class="trio">
+            <img class="media zoom" src="assets/ecg-trace.jpg" alt="An oscilloscope screen showing an ECG waveform with three clear heartbeats." data-caption="The ECG signal on the oscilloscope" loading="lazy">
+            <img class="media zoom" src="assets/ecg-bench.jpg" alt="The ECG circuit on a breadboard, connected to an oscilloscope showing the waveform." data-caption="The analog front end on a breadboard" loading="lazy">
+            <video class="media" src="assets/ecg-live.mp4" poster="assets/ecg-live.jpg" muted loop playsinline preload="none" aria-label="A live ECG trace on the oscilloscope, with electrodes on a forearm"></video>
+          </div>
+          <figcaption>The breadboard prototype and its output. Select a photo to enlarge.</figcaption>
+        </figure>
+      </article>
+
+    </div>
+    <div class="pnav">
+      <span class="count" id="pcount" aria-live="polite" aria-atomic="true">01 / 04</span>
+      <div class="arrows">
+        <button type="button" id="pprev" aria-label="Previous project">&lt;</button>
+        <button type="button" id="pnext" aria-label="Next project">&gt;</button>
       </div>
     </div>
-    <!-- STAND-IN: this panel holds the place of your drawn desk scene.
-         When the drawing is ready, replace the whole <div class="glance ..."> block with:
-         <img src="assets/scene.png" alt="A drawing of my desk: ...describe it..." width="1600" height="900"> -->
-    <div class="glance glass solid" aria-label="At a glance">
-      <div><span class="label">Now</span><p>Robust walking for the NAO humanoid, at DRDO, Pune.</p></div>
-      <div><span class="label">So far</span><p><b>80%</b> shorter push recovery and <b>32%</b> lower peak displacement, on a simulated NAO.</p></div>
-      <div><span class="label">Next</span><p>Sensing, estimation and learning-based methods, on real systems.</p></div>
-    </div>
   </div>
-</header>
+</section>
 
 <!-- ============ EXPERIENCE ============ -->
 <style>
 .timeline{padding:6px clamp(18px,3vw,34px)}
 .entry{display:grid; grid-template-columns:190px 1fr; gap:6px 28px; padding:22px 0; border-bottom:1px solid var(--line)}
 .entry:last-child{border-bottom:0}
-.entry .when{font-family:var(--mono); font-size:13px; color:var(--ink-soft); padding-top:4px}
-.entry h3{font-size:21px}
-.entry .where{font-weight:500; margin:2px 0 6px}
+.entry .when{font-family:var(--mono); font-size:13px; color:var(--ink-soft); padding-top:5px}
+.entry h3{font-size:21px; display:flex; align-items:center; gap:12px; flex-wrap:wrap}
+.entry .where{font-weight:500; margin:3px 0 6px}
 .entry p{margin:0; color:var(--ink-soft); font-size:16px; max-width:700px}
+.live{display:inline-flex; align-items:center; gap:7px; font-family:var(--mono); font-size:11.5px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:#190B07; background:var(--coral); padding:3px 9px; border-radius:99px}
+.live i{width:7px; height:7px; border-radius:50%; background:#190B07; animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
 @media (max-width:700px){.entry{grid-template-columns:1fr}}
 </style>
 <section class="wrap" id="experience">
-  <div class="sec-head"><span class="label">01</span><h2>Experience</h2></div>
+  <div class="sec-head"><span class="label">02</span><h2>Experience</h2></div>
   <div class="timeline glass solid">
     <article class="entry">
       <div class="when">Aug 2026 to present</div>
       <div>
-        <h3>Undergraduate Researcher</h3>
-        <div class="where">DRDO, Pune</div>
-        <p>Robust walking for the NAO humanoid using Sliding Mode Control paired with an Uncertainty and Disturbance Estimator. Manuscript in preparation.</p>
+        <h3>Undergraduate Researcher <span class="live"><i aria-hidden="true"></i>Ongoing</span></h3>
+        <div class="where">CSTAR, R&amp;DE (Engineers), DRDO, Pune</div>
+        <p>Robust walking for the NAO humanoid using Sliding Mode Control paired with an Uncertainty and Disturbance Estimator.</p>
       </div>
     </article>
     <article class="entry">
       <div class="when">May to Aug 2026</div>
       <div>
         <h3>Research Intern</h3>
-        <div class="where">DRDO, Pune</div>
+        <div class="where">CSTAR, R&amp;DE (Engineers), DRDO, Pune</div>
         <p>Compared reduced-order models of humanoid balance and implemented a push-recovery controller on a simulated NAO.</p>
       </div>
     </article>
@@ -96,8 +196,8 @@
       <div class="when">May to Jul 2025</div>
       <div>
         <h3>Research Intern</h3>
-        <div class="where">Water Research Laboratory, COEP Tech, Pune</div>
-        <p>Built a camera-based system to read analog water meters, with a teammate.</p>
+        <div class="where">Water Research Laboratory, Pune</div>
+        <p>Built a camera-based system to read analog water meters.</p>
       </div>
     </article>
     <article class="entry">
@@ -105,116 +205,9 @@
       <div>
         <h3>Design Team Head</h3>
         <div class="where">COEP Entrepreneurship Cell and Pune Start-Up Fest</div>
-        <p>Started as a volunteer and led the design team of fifteen in my third year.</p>
+        <p>Led a team of fifteen and handled the creatives.</p>
       </div>
     </article>
-    <article class="entry">
-      <div class="when">2023 to 2027</div>
-      <div>
-        <h3>BTech, Instrumentation and Control Engineering</h3>
-        <div class="where">COEP Technological University, Pune</div>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- ============ PROJECTS ============ -->
-<style>
-.ptabs{display:flex; gap:0; flex-wrap:wrap; border:1px solid var(--line); border-bottom:0; background:rgba(255,255,255,.5)}
-.ptabs button{flex:1 1 auto; font-family:var(--mono); font-size:12.5px; letter-spacing:.03em; padding:12px 14px; background:none; border:0; border-right:1px solid var(--line); border-bottom:2px solid transparent; color:var(--ink-soft); cursor:pointer; text-align:left}
-.ptabs button:last-child{border-right:0}
-.ptabs button:hover{color:var(--ink)}
-.ptabs button[aria-pressed="true"]{color:var(--coral-deep); border-bottom-color:var(--coral); background:rgba(255,255,255,.8)}
-.ptabs button span{display:block; font-size:11px; opacity:.7}
-.slider{display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; border-radius:var(--r)}
-.slider::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%; min-width:0; scroll-snap-align:start; padding:clamp(22px,3.6vw,44px); display:grid; grid-template-columns:1fr 1fr; gap:36px; align-items:center}
-.slide h3{font-size:clamp(26px,3.2vw,38px); margin:10px 0 12px}
-.slide p{color:var(--ink-soft)}
-.slide .pfig{background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:16px}
-.slide .pfig img{width:100%; height:300px; object-fit:contain}
-.slide .slot{height:332px; aspect-ratio:auto}
-.slide .tags{margin:14px 0 20px}
-.pnav{display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-top:1px solid var(--line)}
-.pnav .count{font-family:var(--mono); font-size:13px; color:var(--ink-soft)}
-.pnav .arrows{display:flex; gap:8px}
-.pnav button{width:44px; height:40px; border:1px solid var(--line); background:rgba(255,255,255,.7); border-radius:var(--r); font-family:var(--mono); font-size:16px; color:var(--ink); cursor:pointer}
-.pnav button:hover:not(:disabled){background:var(--coral); color:#fff; border-color:var(--coral)}
-.pnav button:disabled{opacity:.35; cursor:default}
-@media (max-width:820px){.slide{grid-template-columns:1fr; gap:20px} .slide .pfig img{height:220px} .slide .slot{height:200px} .ptabs button{flex:1 1 45%; border-bottom:1px solid var(--line)}}
-</style>
-<section class="wrap" id="projects">
-  <div class="sec-head"><span class="label">02</span><h2>Projects</h2></div>
-  <div class="ptabs" id="ptabs" aria-label="Choose a project">
-    <button type="button" aria-pressed="true"><span>01</span>Humanoid push recovery</button>
-    <button type="button" aria-pressed="false"><span>02</span>Robust walking</button>
-    <button type="button" aria-pressed="false"><span>03</span>Water meter reader</button>
-    <button type="button" aria-pressed="false"><span>04</span>Missile autopilot</button>
-    <button type="button" aria-pressed="false"><span>05</span>ECG front end</button>
-  </div>
-  <div class="glass solid">
-    <div class="slider" id="slider" tabindex="0" aria-label="Projects. Use the left and right arrow keys to move between them.">
-
-      <article class="slide">
-        <div>
-          <span class="label">Research · DRDO · 2026</span>
-          <h3>Humanoid push recovery</h3>
-          <p>I implemented a push-recovery controller, based on the flywheel model of balance, on a simulated NAO humanoid. At first it made no difference. I traced the fault to the arm masses in the simulation model, and the corrected controller cut recovery duration by 80%.</p>
-          <div class="tags"><span class="tag">MATLAB</span><span class="tag">Simulink</span><span class="tag">Simscape Multibody</span></div>
-          <a class="btn primary" href="case-study.html">View project</a>
-        </div>
-        <figure class="pfig"><img src="assets/lippfm.svg" alt="Diagram of the linear inverted pendulum with a flywheel at the mass." width="798" height="587"><figcaption>The flywheel model of humanoid balance</figcaption></figure>
-      </article>
-
-      <article class="slide">
-        <div>
-          <span class="label">Research · DRDO · In progress</span>
-          <h3>Robust walking of the NAO humanoid</h3>
-          <p>My teammate and I are working on robust control for disturbance rejection using the established Sliding Mode Control (SMC) paired with an Uncertainty and Disturbance Estimator (UDE). We have validated the framework in simulation and established its advantage over SMC alone in chattering reduction. Implementation on the NAO hardware is next.</p>
-          <div class="tags"><span class="tag">SMC</span><span class="tag">UDE</span><span class="tag">NAO</span><span class="tag">Manuscript in preparation</span></div>
-        </div>
-        <!-- TO REPLACE: a simplified block diagram, once Mr. Kolhe agrees. -->
-        <figure class="pfig"><img src="assets/lipm.svg" alt="Diagram of the linear inverted pendulum model." loading="lazy"><figcaption>The linear inverted pendulum model that the walking controller builds on</figcaption></figure>
-      </article>
-
-      <article class="slide">
-        <div>
-          <span class="label">Internship · 2025</span>
-          <h3>Camera-based reading of analog water meters</h3>
-          <p>A teammate and I built a camera-based system to read analog water meters used in homes across the city, despite fogging, half-stuck digits and camera glare. I wrote the ESP32 firmware and generated the synthetic images used to train the digit recognition model, which reached 97% validation accuracy.</p>
-          <div class="tags"><span class="tag">ESP32-CAM</span><span class="tag">Python</span><span class="tag">C</span></div>
-        </div>
-        <div class="slot"><div><b>Image to be added</b>A photo of the device or a meter reading</div></div>
-      </article>
-
-      <article class="slide">
-        <div>
-          <span class="label">Undergraduate project · 2025 to 2026</span>
-          <h3>Missile autopilot design</h3>
-          <p>In a team of three, we compared the three-loop autopilot architecture with PID and open-loop control, then reproduced published work on pitch autopilot design based on the Extended State Observer. I re-derived the governing equations before we ran the simulation studies.</p>
-          <div class="tags"><span class="tag">ESO</span><span class="tag">Feedback Linearization</span><span class="tag">MATLAB</span></div>
-        </div>
-        <div class="slot"><div><b>Image to be added</b>A response plot or the autopilot block diagram</div></div>
-      </article>
-
-      <article class="slide">
-        <div>
-          <span class="label">Course project · Semester VI</span>
-          <h3>ECG design for rural India</h3>
-          <p>Designed the analog front end to account for mains variation and noise, and created a working prototype of it. Proposed a user interface in local languages and lead-off detection.</p>
-          <div class="tags"><span class="tag">Analog design</span><span class="tag">Prototype</span></div>
-        </div>
-        <div class="slot"><div><b>Image to be added</b>A photo of the prototype</div></div>
-      </article>
-
-    </div>
-    <div class="pnav">
-      <span class="count" id="pcount" aria-live="polite" aria-atomic="true">01 / 05</span>
-      <div class="arrows">
-        <button type="button" id="pprev" aria-label="Previous project">&lt;</button>
-        <button type="button" id="pnext" aria-label="Next project">&gt;</button>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -240,23 +233,24 @@
 <!-- ============ DESIGN ============ -->
 <style>
 .design-block{padding:clamp(18px,3vw,30px); margin-bottom:16px}
-.design-block h3{font-size:24px; margin-bottom:4px}
+.design-block h3{font-size:24px; margin-bottom:6px}
 .design-block > p{color:var(--ink-soft); max-width:760px}
 .billboard img{width:100%; border-radius:var(--r)}
-.fest-row{display:grid; grid-template-columns:1.6fr .7fr; gap:16px; margin-top:16px}
-.logos{background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:22px; display:grid; grid-template-columns:1fr auto 1fr; gap:18px; align-items:center}
-.logos .rule{width:1px; align-self:stretch; background:var(--line)}
+.fest-row{display:grid; grid-template-columns:1.6fr .7fr; gap:16px; margin-top:18px}
+.logos{display:grid; grid-template-columns:1fr auto 1fr; gap:18px; align-items:center; padding:20px}
+.logos .rule{width:1px; align-self:stretch; background:rgba(0,0,0,.14)}
 .logos figure{text-align:center}
 .logos img{height:230px; width:100%; object-fit:contain}
-.logos figcaption{color:var(--ink); letter-spacing:.08em; text-transform:uppercase}
-.mascot{background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:18px}
-.mascot img{height:250px; width:100%; object-fit:contain}
-@media (max-width:820px){.fest-row{grid-template-columns:1fr} .logos img{height:170px}}
-.phones{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:16px; align-items:start}
-.phone{background:#fff; border:1px solid var(--line); border-radius:var(--r); padding:8px}
-.phone img{width:100%}
-.phone figcaption{text-align:center; padding:6px 4px 2px; margin:0}
-@media (max-width:700px){.phones{grid-template-columns:1fr; max-width:320px; margin-inline:auto}}
+.logos figcaption{color:#3a3330; letter-spacing:.08em; text-transform:uppercase; margin-top:2px}
+.mascot img{height:254px; width:100%; object-fit:contain}
+@media (max-width:820px){.fest-row{grid-template-columns:1fr} .logos img{height:150px}}
+.furry{display:grid; grid-template-columns:1fr auto; gap:26px; align-items:center}
+.furry p{color:var(--ink-soft); max-width:640px; margin-bottom:0}
+.thumbs{display:flex; gap:10px}
+.thumbs figure{width:96px}
+.thumbs img{width:100%; aspect-ratio:9/19; object-fit:cover; object-position:top; border-radius:6px; border:1px solid var(--line)}
+.thumbs figcaption{font-size:11px; text-align:center; margin-top:5px}
+@media (max-width:820px){.furry{grid-template-columns:1fr}}
 .more{display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:20px 26px}
 .more p{margin:0}
 </style>
@@ -268,21 +262,20 @@
     <h3>Pune Start-Up Fest 2026</h3>
     <p>Logo redesign, a mascot, and a billboard concept.</p>
     <figure class="billboard">
-      <img src="assets/billboard.jpg" alt="Billboard concept: the Pune Start-Up Fest 2026 logo built from blue and black sticky notes on a wall of planning notes, with a figure in a suit looking at it." loading="lazy" width="2000" height="838">
-      <figcaption>Concept for a digital billboard, not produced. Concept and logo build by me. Background, figure and plate from Freepik (now Magnific).</figcaption>
+      <img class="zoom" src="assets/billboard.jpg" alt="Billboard concept: the Pune Start-Up Fest 2026 logo built from blue and black sticky notes on a wall of planning notes, with a figure in a suit looking at it." data-caption="Concept for a digital billboard" loading="lazy" width="2000" height="838">
+      <figcaption>Concept for a digital billboard.<br>Stock elements: Freepik (Magnific)</figcaption>
     </figure>
     <div class="fest-row">
       <div>
-        <!-- TO REPLACE: logo-prev.png is a stand-in. Swap in the Fest'25 logo, and put your own line in the caption below. -->
-        <div class="logos">
-          <figure><img src="assets/logo-prev.png" alt="Previous Pune Start-Up Fest logo." loading="lazy"><figcaption>Previous</figcaption></figure>
+        <div class="logos plate">
+          <figure><img class="zoom" data-plate src="assets/logo-2025.png" alt="Pune Start-Up Fest 2025 logo: a light bulb drawn around a power symbol, with the fest name in blue faceted letters." data-caption="Fest'25 logo" loading="lazy"><figcaption>Fest'25</figcaption></figure>
           <div class="rule" aria-hidden="true"></div>
-          <figure><img src="assets/logo-2026.png" alt="Redesigned Pune Start-Up Fest 2026 logo, with the tagline Ascent of Pioneers." loading="lazy"><figcaption>Redesign</figcaption></figure>
+          <figure><img class="zoom" data-plate src="assets/logo-2026.png" alt="Pune Start-Up Fest 2026 logo: the light bulb redrawn as one continuous ribbon, with an arrow rising through the letters." data-caption="Fest'26 logo, my redesign" loading="lazy"><figcaption>Fest'26, redesign</figcaption></figure>
         </div>
         <figcaption>The fest logo, before and after my redesign.</figcaption>
       </div>
       <div>
-        <div class="mascot"><img src="assets/mascot.jpg" alt="Fest mascot: a cartoon character with a glowing blue light-bulb head, wearing a suit and raising one finger." loading="lazy"></div>
+        <div class="mascot plate"><img class="zoom" data-plate src="assets/mascot.jpg" alt="Fest mascot: a cartoon character with a glowing blue light-bulb head, wearing a suit and raising one finger." data-caption="The fest mascot, illustrated in Procreate" loading="lazy"></div>
         <figcaption>The fest mascot, illustrated in Procreate.</figcaption>
       </div>
     </div>
@@ -290,11 +283,16 @@
 
   <div class="design-block glass solid">
     <h3>FurryDocs, 2023</h3>
-    <p>An app concept to connect animal lovers and volunteers: report an injured animal, see the cases near you, and follow a rescue as volunteers post updates. Designed in Adobe XD, in the first year of my work with the strays in my neighborhood.</p>
-    <div class="phones">
-      <figure class="phone"><img src="assets/furrydocs-map.png" alt="FurryDocs home screen: a map with colored pins for cases, and buttons to report a case, donate or assist." loading="lazy"><figcaption>Cases near you</figcaption></figure>
-      <figure class="phone"><img src="assets/furrydocs-report.png" alt="FurryDocs report screen: location, address, description and photo upload." loading="lazy"><figcaption>Report a case</figcaption></figure>
-      <figure class="phone"><img src="assets/furrydocs-case.png" alt="FurryDocs case page: a reported dog, the volunteer who took over the case, and a dated update." loading="lazy"><figcaption>Follow a rescue</figcaption></figure>
+    <div class="furry">
+      <p>An app concept to connect animal lovers and volunteers: report an injured animal, see the cases near you, follow a rescue as volunteers post updates or be the volunteer who helps a stray. Designed in Adobe XD, in the first year of my work with the strays in my neighborhood and as part of the last module for the Google UI/UX course on Coursera.</p>
+      <div>
+        <div class="thumbs">
+          <figure><img class="zoom" src="assets/furrydocs-map.png" alt="FurryDocs home screen: a map with colored pins for cases, and buttons to report a case, donate or assist." data-caption="FurryDocs: cases near you" loading="lazy"><figcaption>Cases</figcaption></figure>
+          <figure><img class="zoom" src="assets/furrydocs-report.png" alt="FurryDocs report screen: location, address, description and photo upload." data-caption="FurryDocs: report a case" loading="lazy"><figcaption>Report</figcaption></figure>
+          <figure><img class="zoom" src="assets/furrydocs-case.png" alt="FurryDocs case page: a reported dog, the volunteer who took over the case, and a dated update." data-caption="FurryDocs: follow a rescue" loading="lazy"><figcaption>Follow</figcaption></figure>
+        </div>
+        <figcaption>Select a screen to enlarge.</figcaption>
+      </div>
     </div>
   </div>
 
@@ -308,13 +306,6 @@
 <style>
 .beyond-card{padding:28px clamp(20px,3vw,34px); display:grid; grid-template-columns:1fr 1fr; gap:34px; align-items:start}
 .beyond-card h3{font-size:24px; margin-bottom:10px}
-.clips{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
-.clips video{width:100%; aspect-ratio:9/14; object-fit:cover; border-radius:var(--r); background:#eadfd8}
-.clips figcaption{font-family:var(--body); font-size:13.5px; line-height:1.35}
-.clips figcaption b{display:block; color:var(--ink); font-size:14.5px; font-weight:600}
-.nums{display:flex; gap:26px; flex-wrap:wrap; margin:4px 0 16px}
-.nums b{font-family:var(--display); font-size:32px; color:var(--coral-deep); line-height:1; display:block}
-.nums span{font-family:var(--mono); font-size:12px; color:var(--ink-soft)}
 @media (max-width:900px){.beyond-card{grid-template-columns:1fr}}
 </style>
 <section class="wrap" id="beyond">
@@ -322,25 +313,47 @@
   <article class="beyond-card glass solid">
     <div>
       <h3>Stray animal feeding and rescue</h3>
-      <p>Since 2022, I have fed the stray dogs and cats in my neighborhood every day. My mother and I get them spayed and vaccinated, adopted if we can, and rescue the injured.</p>
+      <p>Since 2022, I have fed the stray dogs and cats in my neighborhood every day. I get them spayed and vaccinated, adopted if I can, and rescue the injured.</p>
       <div class="nums">
-        <div><b>100</b><span>fed daily</span></div>
-        <div><b>60</b><span>rescued</span></div>
-        <div><b>15</b><span>puppies adopted</span></div>
+        <div><b>100+</b><span>fed daily</span></div>
+        <div><b>60+</b><span>rescued</span></div>
+        <div><b>15+</b><span>puppies adopted</span></div>
       </div>
-      <p style="margin:0">I also wrote <a href="https://medium.com/@sanikatdeolikar/policy-question-is-mass-confinement-of-community-dogs-more-effective-than-vaccination-based-rabies-c173dc1f5481" target="_blank" rel="noopener">Policy question: Is mass confinement of community dogs more effective than vaccination-based rabies control?</a>, an article on rabies prevention and animal welfare.</p>
+      <a class="btn primary" href="beyond.html">More rescues and drives</a>
     </div>
     <div class="clips">
-      <figure><video src="assets/mika.mp4" poster="assets/mika.jpg" muted loop playsinline preload="none" aria-label="Mika lying on a porch"></video><figcaption><b>Mika</b>A rescue who now lives with us.</figcaption></figure>
-      <figure><video src="assets/ruru.mp4" poster="assets/ruru.jpg" muted loop playsinline preload="none" aria-label="Ruru walking with a bandaged leg"></video><figcaption><b>Ruru</b>One of the rescues.</figcaption></figure>
-      <figure><video src="assets/pups.mp4" poster="assets/pups.jpg" muted loop playsinline preload="none" aria-label="Puppies at a food bowl"></video><figcaption><b>Timmy, Teddy and Trudy</b>I still feed them. They are giants now.</figcaption></figure>
+      <figure><video src="assets/mika.mp4" poster="assets/mika.jpg" muted loop playsinline preload="none" aria-label="Mika lying on a porch"></video><figcaption><b>Mika</b>A rescued dog whom we adopted</figcaption></figure>
+      <figure><video src="assets/ruru.mp4" poster="assets/ruru.jpg" muted loop playsinline preload="none" aria-label="Ruru walking with a bandaged leg"></video><figcaption><b>Ruru</b>One of the rescues after a car accident that left him with a broken jaw and paw</figcaption></figure>
+      <figure><video src="assets/pups.mp4" poster="assets/pups.jpg" muted loop playsinline preload="none" aria-label="Puppies at a food bowl"></video><figcaption><b>Timmy, Teddy, Trudy</b>Puppies I feed (they are giants now)</figcaption></figure>
     </div>
   </article>
 </section>
 
+<!-- ============ LET'S CONNECT ============ -->
+<style>
+.connect{padding:clamp(28px,5vw,56px); text-align:center}
+.connect h2{font-size:clamp(30px,5vw,52px); margin-bottom:12px}
+.connect p{color:var(--ink-soft); max-width:560px; margin:0 auto 22px}
+.connect .btns{justify-content:center}
+</style>
+<section class="wrap" id="connect">
+  <div class="connect glass solid">
+    <h2>Let's connect</h2>
+    <!-- PLACEHOLDER LINE: replace with your own words. -->
+    <p>I am always glad to talk about robots, control, design or dogs.</p>
+    <div class="btns">
+      <!-- ADD YOUR CONTACT LINK HERE, for example:
+           <a class="btn primary" href="https://www.linkedin.com/in/..." target="_blank" rel="noopener">LinkedIn</a> -->
+      <a class="btn primary" data-cv hidden href="assets/Sanika_Deolikar_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+      <a class="btn ghost" href="https://sanika.art" target="_blank" rel="noopener">sanika.art</a>
+      <a class="btn ghost" href="https://medium.com/@sanikatdeolikar" target="_blank" rel="noopener">Medium</a>
+    </div>
+  </div>
+</section>
+
 <footer class="wrap">
   <span>Sanika Deolikar · Pune, India</span>
-  <span><a href="https://sanika.art" target="_blank" rel="noopener">sanika.art</a> · <a href="#top">Back to top</a></span>
+  <span><a href="#top">Back to top</a></span>
 </footer>
 
 <script>
@@ -374,23 +387,15 @@
   var timer;
   slider.addEventListener('scroll',function(){
     clearTimeout(timer);
-    timer=setTimeout(function(){ show(Math.round(slider.scrollLeft/slider.clientWidth)); },80);
+    timer=setTimeout(function(){
+      var x=slider.scrollLeft, best=0, gap=Infinity;
+      slides.forEach(function(s,k){ var g=Math.abs(s.offsetLeft-slider.offsetLeft-x); if(g<gap){ gap=g; best=k; } });
+      show(best);
+    },80);
   });
   show(0);
 })();
-
-// Play the short clips only while they are on screen, and not at all for people who ask for less motion.
-(function(){
-  var vids=[].slice.call(document.querySelectorAll('video'));
-  if(!vids.length) return;
-  var calm=window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(calm){ vids.forEach(function(v){ v.controls=true; }); return; }
-  if(!('IntersectionObserver' in window)){ vids.forEach(function(v){ v.play().catch(function(){}); }); return; }
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.play().catch(function(){}); } else { e.target.pause(); } });
-  },{threshold:.35});
-  vids.forEach(function(v){ io.observe(v); });
-})();
 </script>
+<script src="site.js"></script>
 </body>
 </html>

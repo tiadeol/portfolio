@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond the lab | Sanika Deolikar</title>
+<meta name="description" content="Stray animal feeding, rescue and sterilization work in Pune.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@600;700;800&family=Roboto:wght@400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.b-head{padding:60px 0 10px}
+.b-head h1{font-size:clamp(34px,5vw,58px); font-weight:800; margin:12px 0 14px}
+.b-head .lede{font-size:19px; color:var(--ink-soft); max-width:720px}
+.block{padding:clamp(20px,3vw,32px); margin:22px 0}
+.block h2{font-size:25px; margin-bottom:14px}
+.block > p{color:var(--ink-soft); max-width:720px}
+.clips.big{max-width:760px}
+.gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+.gallery img,.gallery video{width:100%; aspect-ratio:4/3; object-fit:cover}
+@media (max-width:700px){.gallery{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<nav class="nav glass" aria-label="Site">
+  <a class="name" href="index.html">Sanika Deolikar</a>
+  <ul>
+    <li><a href="index.html#beyond">&lt; Back to the main page</a></li>
+  </ul>
+</nav>
+
+<header class="b-head wrap">
+  <span class="label">Beyond the lab</span>
+  <h1>Stray animal feeding and rescue</h1>
+  <p class="lede">Since 2022, I have fed the stray dogs and cats in my neighborhood every day. I get them spayed and vaccinated, adopted if I can, and rescue the injured.</p>
+  <div class="nums" style="margin-top:22px">
+    <div><b>100+</b><span>fed daily</span></div>
+    <div><b>60+</b><span>rescued</span></div>
+    <div><b>15+</b><span>puppies adopted</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="block glass solid" style="padding-top:clamp(20px,3vw,32px)">
+    <h2>Some of them</h2>
+    <div class="clips big">
+      <figure><video src="assets/mika.mp4" poster="assets/mika.jpg" muted loop playsinline preload="none" aria-label="Mika lying on a porch"></video><figcaption><b>Mika</b>A rescued dog whom we adopted</figcaption></figure>
+      <figure><video src="assets/ruru.mp4" poster="assets/ruru.jpg" muted loop playsinline preload="none" aria-label="Ruru walking with a bandaged leg"></video><figcaption><b>Ruru</b>One of the rescues after a car accident that left him with a broken jaw and paw</figcaption></figure>
+      <figure><video src="assets/pups.mp4" poster="assets/pups.jpg" muted loop playsinline preload="none" aria-label="Puppies at a food bowl"></video><figcaption><b>Timmy, Teddy, Trudy</b>Puppies I feed (they are giants now)</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="block glass solid">
+    <h2>Sterilization drives and rescues</h2>
+    <!-- TO ADD: your five photos and one video. Each slot below becomes, for a photo:
+         <figure><img class="media zoom" src="assets/FILE.jpg" alt="..." data-caption="..." loading="lazy"><figcaption>...</figcaption></figure> -->
+    <div class="gallery">
+      <div class="slot"><div><b>Photo to be added</b></div></div>
+      <div class="slot"><div><b>Photo to be added</b></div></div>
+      <div class="slot"><div><b>Photo to be added</b></div></div>
+      <div class="slot"><div><b>Photo to be added</b></div></div>
+      <div class="slot"><div><b>Photo to be added</b></div></div>
+      <div class="slot"><div><b>Video to be added</b></div></div>
+    </div>
+  </section>
+
+  <section class="block glass solid">
+    <h2>Writing</h2>
+    <p style="margin:0"><a href="https://medium.com/@sanikatdeolikar/policy-question-is-mass-confinement-of-community-dogs-more-effective-than-vaccination-based-rabies-c173dc1f5481" target="_blank" rel="noopener">Policy question: Is mass confinement of community dogs more effective than vaccination-based rabies control?</a>, an article on rabies prevention and animal welfare.</p>
+  </section>
+
+  <p><a class="btn ghost" href="index.html#beyond">&lt; Back to the main page</a></p>
+</main>
+
+<footer class="wrap">
+  <span>Sanika Deolikar · Pune, India</span>
+  <span><a href="index.html">Home</a></span>
+</footer>
+<script src="site.js"></script>
+</body>
+</html>
